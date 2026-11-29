@@ -6,6 +6,18 @@ This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Release tags are `v<version>` (e.g. `v1.0.0`), and `claude-switch.ps1 -Version` reports the
 version of the copy you have.
 
+## [Unreleased]
+
+### Fixed
+
+- **The `.cmd` launchers now reach you with CRLF line endings.** They (and `examples/setup.cmd`)
+  were stored with LF only, so `git clone` and GitHub's **Code → Download ZIP** gave LF-only batch
+  files, which cmd.exe misreads. `시작하기.cmd` ran its first line, then jumped into the middle of
+  a later one and ran fragments of lines as commands. In an LF-only file `goto` can also miss a
+  label that sits just past a 512-byte boundary. A new `.gitattributes` (`*.cmd -text`,
+  `*.bat -text`) stores them byte for byte, whatever `core.autocrlf` the committer or the
+  downloader has. Only the line endings changed.
+
 ## [1.2.0] - 2026-09-27
 
 ### Changed
